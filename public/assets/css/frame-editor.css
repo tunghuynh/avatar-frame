@@ -1,0 +1,258 @@
+/**
+ * Frame Editor Styles - Avatar Frame Creator
+ * Phase 2: Modern canvas editor UI
+ * Version: 1.0
+ */
+
+/* ========================================
+   PAGE HEADER
+   ======================================== */
+
+.page-header {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+  padding: var(--spacing-8) var(--spacing-4);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  text-align: center;
+  color: var(--text-inverse);
+  margin-bottom: var(--spacing-6);
+}
+
+.page-header h1 {
+  font-size: var(--text-3xl);
+  font-weight: var(--font-bold);
+  margin-bottom: var(--spacing-2);
+}
+
+.page-header h3 {
+  font-size: var(--text-lg);
+  font-weight: var(--font-normal);
+  opacity: 0.95;
+  margin-bottom: var(--spacing-2);
+}
+
+.page-header p {
+  font-size: var(--text-base);
+  opacity: 0.9;
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .page-header h1 {
+    font-size: var(--text-2xl);
+  }
+
+  .page-header h3 {
+    font-size: var(--text-base);
+  }
+}
+
+/* ========================================
+   CANVAS CONTAINER
+   ======================================== */
+
+.canvas-container {
+  background: var(--bg-primary);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  position: relative;
+  margin-bottom: var(--spacing-6);
+  transition: var(--transition-base);
+}
+
+.canvas-container:hover {
+  box-shadow: var(--shadow-xl);
+}
+
+#canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* ========================================
+   CONTROLS & PANELS
+   ======================================== */
+
+.controls, #text-properties {
+  background: var(--bg-primary);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-6);
+  box-shadow: var(--shadow-md);
+  margin-bottom: var(--spacing-6);
+  transition: var(--transition-base);
+}
+
+.controls-title, .text-props-title {
+  font-size: var(--text-lg);
+  font-weight: var(--font-semibold);
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-4);
+  padding-bottom: var(--spacing-3);
+  border-bottom: 2px solid var(--color-primary);
+}
+
+/* Hide utility class */
+.hide {
+  display: none;
+}
+
+/* ========================================
+   BUTTONS
+   ======================================== */
+
+#controls button,
+#text-properties button {
+  min-height: 44px;
+  min-width: 44px;
+  padding: var(--spacing-3) var(--spacing-4);
+  border-radius: var(--radius-md);
+  font-weight: var(--font-medium);
+  transition: var(--transition-base);
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+
+#controls button:hover,
+#text-properties button:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+#controls button:active,
+#text-properties button:active {
+  transform: translateY(0);
+}
+
+#btn-download {
+  background: linear-gradient(135deg, var(--color-success) 0%, var(--color-success-dark) 100%);
+  color: var(--text-inverse);
+}
+
+#btn-add-text {
+  background: var(--color-gray-700);
+  color: var(--text-inverse);
+}
+
+#btn-upload {
+  background: var(--color-secondary);
+  color: var(--text-inverse);
+}
+
+#btn-flip-horizontal {
+  background: var(--color-primary);
+  color: var(--text-inverse);
+}
+
+/* ========================================
+   PROPERTY GROUPS
+   ======================================== */
+
+.property-group {
+  padding: var(--spacing-4);
+  border-radius: var(--radius-md);
+  background: var(--bg-secondary);
+  margin-bottom: var(--spacing-4);
+}
+
+.property-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  margin-bottom: var(--spacing-3);
+}
+
+.property-item label {
+  min-width: 100px;
+  font-weight: var(--font-medium);
+  color: var(--text-secondary);
+}
+
+/* ========================================
+   MODERN TABS
+   ======================================== */
+
+.nav-tabs {
+  border: none;
+  gap: var(--spacing-2);
+  background: var(--bg-secondary);
+  padding: var(--spacing-2);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--spacing-4);
+}
+
+.nav-tabs .nav-link {
+  border: none;
+  border-radius: var(--radius-md);
+  padding: var(--spacing-3) var(--spacing-4);
+  color: var(--text-secondary);
+  font-weight: var(--font-medium);
+  transition: var(--transition-base);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+
+.nav-tabs .nav-link.active {
+  background: var(--color-primary);
+  color: var(--text-inverse);
+  box-shadow: var(--shadow-sm);
+}
+
+.nav-tabs .nav-link:hover:not(.active) {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+/* ========================================
+   MOBILE BOTTOM SHEET
+   ======================================== */
+
+.bottom-sheet {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--bg-primary);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.15);
+  transform: translateY(100%);
+  transition: transform 0.3s ease-out;
+  z-index: 1000;
+  max-height: 80vh;
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .bottom-sheet {
+    display: block;
+  }
+
+  .bottom-sheet.open {
+    transform: translateY(0);
+  }
+}
+
+.bottom-sheet-header {
+  padding: var(--spacing-4);
+  text-align: center;
+  border-bottom: 1px solid var(--color-gray-200);
+}
+
+.bottom-sheet-handle {
+  width: 40px;
+  height: 4px;
+  background: var(--color-gray-300);
+  border-radius: var(--radius-full);
+  margin: 0 auto var(--spacing-3);
+}
+
+.bottom-sheet-content {
+  padding: var(--spacing-6);
+  overflow-y: auto;
+  max-height: calc(80vh - 60px);
+}

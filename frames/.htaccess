@@ -1,0 +1,34 @@
+RewriteEngine On
+
+############################################
+# I. Block invalid requests to save_frame.php
+############################################
+# Condition 1: Requesting save_frame.php
+RewriteCond %{REQUEST_URI} ^/save_frame\.php$ [NC]
+
+# Condition 2: Must be AJAX (X-Requested-With header)
+RewriteCond %{HTTP:X-Requested-With} !^XMLHttpRequest$ [NC,OR]
+
+# Condition 3: User-Agent must look like a real browser
+RewriteCond %{HTTP_USER_AGENT} !(Mozilla|Chrome|Safari|Edge) [NC,OR]
+RewriteCond %{HTTP_USER_AGENT} (Postman) [NC,OR]
+
+# Condition 4: Origin (if provided) must be tunghuynh.net
+RewriteCond %{HTTP:Origin} !^https?://([^.]+\.)?tunghuynh\.net [NC,OR]
+
+# Condition 5: Referer (if provided) must be tunghuynh.net
+RewriteCond %{HTTP:Referer} !^https?://([^.]+\.)?tunghuynh\.net [NC]
+
+# If cond1 AND (cond2 OR cond3 OR cond4 OR cond5), then forbid
+RewriteRule .* – [F,L]
+
+############################################
+# II. Friendly URL rules
+############################################
+
+# /<uuid> → frame.php?uuid=<uuid>
+RewriteRule ^([a-f0-9\-]+)$ frame.php?uuid=$1 [L,QSA]
+RewriteRule ^([a-f0-9\-]+)/statistic$ statistic.php?uuid=$1 [L,QSA]
+
+# /create → create.php
+RewriteRule ^create$ create.php [L,QSA]
